@@ -131,3 +131,31 @@ void bubble_sort_count(int a[], int n, int *swaps)
         }
     }
 }
+
+void bubble_sort_early_exit(int a[], int n, int *swaps, int *rounds)
+{
+    int i, j;
+
+    *swaps = 0;
+    *rounds = 0;
+    if (n < 2) {
+        return;
+    }
+
+    for (i = 0; i < n - 1; i++) {
+        int swapped = 0; /* 記錄本輪是否有交換 */
+        (*rounds)++;
+
+        for (j = 0; j < n - i - 1; j++) {
+            if (a[j] > a[j + 1]) {
+                swap(&a[j], &a[j + 1]);
+                (*swaps)++;
+                swapped = 1;
+            }
+        }
+
+        if (!swapped) {
+            break; /* 本輪沒有交換，陣列已排序 */
+        }
+    }
+}

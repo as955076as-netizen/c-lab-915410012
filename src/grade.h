@@ -34,4 +34,7 @@ void bubble_sort(int a[], int n);
 /* B5: 由小到大排序,並透過 swaps 帶回交換次數 */
 void bubble_sort_count(int a[], int n, int *swaps);
 
+/* B7: 提早結束排序,並帶回交換次數與實際輪數 */
+void bubble_sort_early_exit(int a[], int n, int *swaps, int *rounds);
+
 #endif

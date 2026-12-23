@@ -76,6 +76,22 @@ int main(void)
         bubble_sort_count(s, 3, &swaps);
         CHECK("B5", "already sorted array has 0 swaps", swaps == 0);
     }
+    {
+        int s[] = {1, 2, 3, 4};
+        int swaps = -1, rounds = -1;
+        bubble_sort_early_exit(s, 4, &swaps, &rounds);
+        CHECK("B7", "already sorted array exits after 1 round",
+              swaps == 0 && rounds == 1 &&
+              s[0] == 1 && s[1] == 2 && s[2] == 3 && s[3] == 4);
+    }
+    {
+        int s[] = {5, 2, 4, 1};
+        int swaps = -1, rounds = -1;
+        bubble_sort_early_exit(s, 4, &swaps, &rounds);
+        CHECK("B7", "unsorted array sorts with 5 swaps in 3 rounds",
+              swaps == 5 && rounds == 3 &&
+              s[0] == 1 && s[1] == 2 && s[2] == 4 && s[3] == 5);
+    }
 
     printf("==========================\n");
     printf("通過 %d / %d\n", passed, total);
