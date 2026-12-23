@@ -4,6 +4,7 @@
  * 一次完成一個 Level,執行 make test 看看過了幾關,再 commit + push。
  */
 #include "grade.h"
+#include <math.h>
 
 /* ===== Level 1:運算 + 迴圈 ===== */
 int sum_scores(int a[], int n)
@@ -23,6 +24,12 @@ double average(int sum, int n)
         return 0.0;
     }
     return (double)sum / n;
+}
+
+/* 對非負分數四捨五入到最接近的整數。 */
+int curve(int score)
+{
+    return (int)(sqrt((double)score) * 10.0 + 0.5);
 }
 
 /* ===== Level 2:分支 ===== */
@@ -101,6 +108,25 @@ void bubble_sort(int a[], int n)
         for (j = 0; j < n - i - 1; j++) {
             if (a[j] > a[j + 1]) {
                 swap(&a[j], &a[j + 1]);
+            }
+        }
+    }
+}
+
+void bubble_sort_count(int a[], int n, int *swaps)
+{
+    int i, j;
+
+    *swaps = 0; /* 初始化交換次數 */
+    if (n < 2) {
+        return;
+    }
+
+    for (i = 0; i < n - 1; i++) {
+        for (j = 0; j < n - i - 1; j++) {
+            if (a[j] > a[j + 1]) {
+                swap(&a[j], &a[j + 1]);
+                (*swaps)++; /* 每交換一次就累計 */
             }
         }
     }

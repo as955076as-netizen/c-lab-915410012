@@ -12,6 +12,9 @@ int sum_scores(int a[], int n);
 /* Level 1 運算:回傳平均(注意整數除法!) */
 double average(int sum, int n);
 
+/* B1: 開根號後乘以 10，並四捨五入為整數 */
+int curve(int score);
+
 /* Level 2 分支:90↑ A, 80↑ B, 70↑ C, 60↑ D, 其餘 F */
 char grade_letter(int score);
 
@@ -27,5 +30,8 @@ void swap(int *x, int *y);         /* 傳址:真的交換呼叫端的變數 */
 
 /* Level 5 泡沫排序(由小到大),必須使用 swap() */
 void bubble_sort(int a[], int n);
+
+/* B5: 由小到大排序,並透過 swaps 帶回交換次數 */
+void bubble_sort_count(int a[], int n, int *swaps);
 
 #endif

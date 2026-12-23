@@ -24,6 +24,9 @@ int main(void)
     CHECK("L1", "average(7, 2) == 3.5 (不能是 3)", fabs(average(7, 2) - 3.5) < 1e-9);
     CHECK("L1", "average(0, 0) == 0 (不能除以 0)", average(0, 0) == 0.0);
 
+    CHECK("B1", "curve(64) == 80", curve(64) == 80);
+    CHECK("B1", "curve(50) == 71 (四捨五入)", curve(50) == 71);
+
     CHECK("L2", "grade_letter(100) == 'A'", grade_letter(100) == 'A');
     CHECK("L2", "grade_letter(90)  == 'A'", grade_letter(90) == 'A');
     CHECK("L2", "grade_letter(89)  == 'B'", grade_letter(89) == 'B');
@@ -58,6 +61,20 @@ int main(void)
         int ok = 1, i;
         for (i = 0; i < 6; i++) if (r[i] != i) ok = 0;
         CHECK("L5", "bubble_sort 反序陣列 {5..0}", ok);
+    }
+
+    {
+        int s[] = {5, 2, 4, 1};
+        int swaps = -1;
+        bubble_sort_count(s, 4, &swaps);
+        CHECK("B5", "bubble_sort_count sorts and counts 5 swaps",
+              s[0] == 1 && s[1] == 2 && s[2] == 4 && s[3] == 5 && swaps == 5);
+    }
+    {
+        int s[] = {1, 2, 3};
+        int swaps = -1;
+        bubble_sort_count(s, 3, &swaps);
+        CHECK("B5", "already sorted array has 0 swaps", swaps == 0);
     }
 
     printf("==========================\n");
