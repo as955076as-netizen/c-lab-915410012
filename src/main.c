@@ -9,7 +9,9 @@
 int main(void)
 {
     int scores[MAX_N];
+    int b5_scores[MAX_N], b7_scores[MAX_N];
     int n, i;
+    int b5_swaps, b7_swaps, b7_rounds;
 
     printf("作者:%s\n", AUTHOR);
 
@@ -24,6 +26,11 @@ int main(void)
         }
     }
 
+    for (i = 0; i < n; i++) {
+        b5_scores[i] = scores[i];
+        b7_scores[i] = scores[i];
+    }
+
     int sum = sum_scores(scores, n);
     int min = 0, max = 0;
     min_max(scores, n, &min, &max);
@@ -34,9 +41,10 @@ int main(void)
     printf("最高:%d  最低:%d\n", max, min);
     printf("及格人數:%d\n", count_pass(scores, n));
 
-    printf("\n座號  分數  等第\n");
+    printf("\n座號  分數  等第  B1調整分\n");
     for (i = 0; i < n; i++)
-        printf("%4d  %4d    %c\n", i + 1, scores[i], grade_letter(scores[i]));
+        printf("%4d  %4d    %c      %d\n",
+               i + 1, scores[i], grade_letter(scores[i]), curve(scores[i]));
 
     /* 傳值 vs 傳址 觀念實驗 */
     int x = scores[0], y = scores[n - 1];
@@ -51,6 +59,20 @@ int main(void)
     for (i = 0; i < n; i++)
         printf(" %d", scores[i]);
     printf("\n");
+
+    bubble_sort_count(b5_scores, n, &b5_swaps);
+    printf("\n[B5] 排序後(小到大):");
+    for (i = 0; i < n; i++)
+        printf(" %d", b5_scores[i]);
+    printf("\n[B5] 交換次數:%d  執行輪數:%d\n",
+           b5_swaps, n > 1 ? n - 1 : 0);
+
+    bubble_sort_early_exit(b7_scores, n, &b7_swaps, &b7_rounds);
+    printf("\n[B7] 排序後(小到大):");
+    for (i = 0; i < n; i++)
+        printf(" %d", b7_scores[i]);
+    printf("\n[B7] 交換次數:%d  實際執行輪數:%d\n",
+           b7_swaps, b7_rounds);
 
     return 0;
 }
