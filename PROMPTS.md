@@ -193,6 +193,127 @@
 
 ---
 
+## 紀錄 6
+
+- **關卡：** B1 curve
+- **我的 Prompt：**
+
+  > 我現在要加 B1，請用 C 語言幫我實作函式 `int curve(int score)`，並解釋為什麼這樣寫。
+  >
+  > 需求：
+  > 1. 實作調分公式：將分數開根號後乘以 10（例如輸入 64 回傳 80）。
+  > 2. 使用 `<math.h>` 的 `sqrt()`，並注意浮點數與整數之間的型別轉換。可決定無條件捨去或四捨五入，並在註解中說明。
+  > 3. 提供簡單的 `main()` 測試範例，包含 64 分與非完全平方數（例如 50 分）。
+
+- **AI 給的程式有沒有直接能用？** 能
+- **我修改了什麼？**
+
+  ```c
+  int curve(int score)
+  {
+      return (int)(sqrt((double)score) * 10.0 + 0.5);
+  }
+  ```
+
+- **我用自己的話解釋這段程式：**
+
+  在 curve 中，sqrt(score) * 10 按公式調整分數。先把 score 轉成 double，讓平方根計算保留小數；加上 0.5 再轉成 int，則是對非負結果四捨五入。例如 50 調整後約為 70.71，回傳 71。
+
+---
+
+## 紀錄 7
+
+- **關卡：** B5 bubble_sort_count
+- **我的 Prompt：**
+
+  > 我現在要加 B5：計算交換次數。請用 C 語言實作氣泡排序（Bubble Sort），函式簽章為 `void bubble_sort_count(int a[], int n, int *swaps)`。
+  >
+  > 需求：
+  > 1. 由小到大排序陣列 `a`，並透過指標參數 `swaps` 帶回總交換次數。
+  > 2. 函式開始時將 `*swaps` 初始化為 0。
+  > 3. 提供 `main()` 測試程式，印出排序前後的陣列與總交換次數，並在關鍵步驟加上簡短中文註解。
+
+- **AI 給的程式有沒有直接能用？** 能
+- **我修改了什麼？**
+
+  ```c
+  void bubble_sort_count(int a[], int n, int *swaps)
+  {
+      int i, j;
+
+      *swaps = 0; /* 初始化交換次數 */
+      if (n < 2) {
+          return;
+      }
+
+      for (i = 0; i < n - 1; i++) {
+          for (j = 0; j < n - i - 1; j++) {
+              if (a[j] > a[j + 1]) {
+                  swap(&a[j], &a[j + 1]);
+                  (*swaps)++; /* 每交換一次就累計 */
+              }
+          }
+      }
+  }
+  ```
+
+- **我用自己的話解釋這段程式：**
+
+  bubble_sort_count 使用兩層迴圈比較相鄰元素。前一個數較大時，透過 swap 交換並將 *swaps 加一。每輪會把尚未排序部分最大的數移到右邊，因此內層迴圈逐輪縮短。B5 固定執行 n - 1 輪，即使陣列已排序也不提早停止。
+
+---
+
+## 紀錄 8
+
+- **關卡：** B7 `bubble_sort_early_exit`
+- **我的 Prompt：**
+
+  > B7：提早結束的泡沫排序。請延續 B5 的 `bubble_sort_count`，用 C 語言實作提早結束（Early Exit）版本的泡沫排序函式，例如 `bubble_sort_early_exit`。
+  >
+  > 需求：
+  > 1. 使用旗標變數記錄每一輪是否發生交換；若某一輪完全沒有交換，就立即以 `break` 結束迴圈。
+  > 2. 透過指標帶回總交換次數 `*swaps`，以及實際執行輪數 `*rounds`，方便與 B5 比較。
+  > 3. 在 `main()` 中建立已排序陣列，分別呼叫 B5 與 B7 函式，印出兩者的交換次數與執行輪數。
+
+- **AI 給的程式有沒有直接能用？** 能
+- **我修改了什麼？**
+
+  ```c
+  void bubble_sort_early_exit(int a[], int n, int *swaps, int *rounds)
+  {
+      int i, j;
+
+      *swaps = 0;
+      *rounds = 0;
+      if (n < 2) {
+          return;
+      }
+
+      for (i = 0; i < n - 1; i++) {
+          int swapped = 0; /* 記錄本輪是否有交換 */
+          (*rounds)++;
+
+          for (j = 0; j < n - i - 1; j++) {
+              if (a[j] > a[j + 1]) {
+                  swap(&a[j], &a[j + 1]);
+                  (*swaps)++;
+                  swapped = 1;
+              }
+          }
+
+          if (!swapped) {
+              break; /* 本輪沒有交換，陣列已排序 */
+          }
+      }
+  }
+  ```
+
+- **我用自己的話解釋這段程式：**
+
+  bubble_sort_early_exit 和 B5 一樣會排序及計數，但每輪開始時把 swapped 設為 0；發生交換才設為 1。如果整輪沒有交換，就表示陣列已排序，可以 break。*rounds 記錄實際執行的輪數。
+
+---
+
 ## 反思題（全部完成後回答）
 
 1. `average()` 裡如果寫 `sum / n`，`average(7, 2)` 會得到多少？為什麼？
